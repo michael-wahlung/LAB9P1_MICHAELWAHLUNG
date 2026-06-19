@@ -38,7 +38,7 @@ public class Lab9P1_MichaelWahlung {
                                 llenarsoldado(soldado);
                                 break;
                             case 2:
-                                int pos = Integer.parseInt(JOptionPane.showInputDialog(imprimir(soldado)+"\nIngrese la posicion de el elemento a modificar: ")) - 1;
+                                int pos = Integer.parseInt(JOptionPane.showInputDialog(imprimir(soldado) + "\nIngrese la posicion de el elemento a modificar: ")) - 1;
                                 modificar(pos, soldado);
                                 break;
                             case 3:
@@ -54,16 +54,18 @@ public class Lab9P1_MichaelWahlung {
                     }
                     break;
                 case 2:
-                    char [] zombies=new char[3];
-                    zombies[0]='H';
-                    zombies[1]='Z';
-                    zombies[2]='M';
-                    int tamano=Integer.parseInt(JOptionPane.showInputDialog("Ingrese el tamano de la matriz: "));
-                    while (tamano<3 || tamano>6){
-                        tamano=Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese un valor valido (3-6)"));
+                    char[] zombies = new char[3];
+                    zombies[0] = 'H';
+                    zombies[1] = 'Z';
+                    zombies[2] = 'M';
+                    int tamano = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el tamano de la matriz: "));
+                    while (tamano < 3 || tamano > 6) {
+                        tamano = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese un valor valido (3-6)"));
                     }
-                    llenarmatriz(zombies,tamano);
-                    
+                    char[][] mat = llenarMatriz(zombies, tamano);
+                    String texto=mostrarMatriz(mat);
+                    JOptionPane.showMessageDialog(null, texto);
+                    apocalipsis(mat);
                     break;
                 default:
                     JOptionPane.showMessageDialog(null, "Ingrese una opcion valida");
@@ -90,19 +92,19 @@ public class Lab9P1_MichaelWahlung {
             JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-100)");
             mana = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el mana de su guerrero: "));
         }
-        Soldado temp = new Soldado(nombre, tipo,habilidad, vida, res, mana);
+        Soldado temp = new Soldado(nombre, tipo, habilidad, vida, res, mana);
         soldado.add(temp);
     }//llenado soldado
 
     public static String impresion(ArrayList<Soldado> soldado) {
         String texto = "";
         for (int i = 0; i < soldado.size(); i++) {
-            texto +=(i+1)+"Nombre: "+ soldado.get(i).getnombre();
-            texto +=" tipo: "+ soldado.get(i).gettipo();
-            texto +=" habilidad: "+ soldado.get(i).gethabilidad();
-            texto +=" vida: "+ soldado.get(i).getvida ();
-            texto +=" resistencia: "+ soldado.get(i).getres();
-            texto +=" mana: "+ soldado.get(i).getmana()+"\n";
+            texto += (i + 1) + "Nombre: " + soldado.get(i).getnombre();
+            texto += " tipo: " + soldado.get(i).gettipo();
+            texto += " habilidad: " + soldado.get(i).gethabilidad();
+            texto += " vida: " + soldado.get(i).getvida();
+            texto += " resistencia: " + soldado.get(i).getres();
+            texto += " mana: " + soldado.get(i).getmana() + "\n";
         }
         return texto;
     }//imprimir lista
@@ -119,7 +121,7 @@ public class Lab9P1_MichaelWahlung {
         int res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
         while (res < 1 || res > 100) {
             JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-100)");
-             res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
+            res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
         }
         int mana = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el mana de su guerrero: "));
         while (mana < 1 || mana > 100) {
@@ -132,26 +134,85 @@ public class Lab9P1_MichaelWahlung {
         soldado.get(pos).setres(res);
         soldado.get(pos).sethabilidad(habilidad);
         soldado.get(pos).setmana(mana);
-        JOptionPane.showMessageDialog(null, "El soldado modifico termino en: \n"+imprimir(soldado));
+        JOptionPane.showMessageDialog(null, "El soldado modifico termino en: \n" + imprimir(soldado));
     }
-    public static String imprimir(ArrayList<Soldado> soldado){
-        String texto="";
+
+    public static String imprimir(ArrayList<Soldado> soldado) {
+        String texto = "";
         for (int i = 0; i < soldado.size(); i++) {
-            texto+=(i+1)+"-"+soldado.get(i).getnombre()+"-";
-            texto+=soldado.get(i).gettipo()+"-";
-            texto+=soldado.get(i).gethabilidad()+"-\n";
+            texto += (i + 1) + "-" + soldado.get(i).getnombre() + "-";
+            texto += soldado.get(i).gettipo() + "-";
+            texto += soldado.get(i).gethabilidad() + "-\n";
         }
-       
+
         return texto;
     }
-    
-    public static char[][] llenarmatriz(char[] zombies,int tamano){
-        char [][] mat=new char [tamano][tamano];
+
+    public static char[][] llenarMatriz(char[] zombies, int tamano) {
+        char[][] mat = new char[tamano][tamano];
         for (int i = 0; i < mat.length; i++) {
             for (int j = 0; j < mat[i].length; j++) {
-                mat[i][j]=zombies[r.nextInt(0,2)];
+                mat[i][j] = zombies[r.nextInt(0, 2)];
             }
         }
         return mat;
+    }
+
+    public static void apocalipsis(char[][] mat) {
+        int cont1 = 0;
+        int cont2 = 0;
+        while (cont1 != cont2) {
+            cont1 = cont2;
+            for (int i = 0; i < mat.length; i++) {
+                for (int j = 0; j < mat[i].length; j++) {
+                    if (mat[i][j] == 'H') {
+                        if (mat[i + 1][j] == 'Z' && i != mat.length - 1) {
+                            mat[i][j] = 'Z';
+                            cont1 += 1;
+                        }
+                        if (mat[i][j - 1] == 'Z' && j != 0) {
+                            mat[i][j] = 'Z';
+                            cont1 += 1;
+                        }
+                        if (mat[i][j + 1] == 'Z' && j != mat.length - 1) {
+                            mat[i][j] = 'Z';
+                            cont1 += 1;
+                        }
+                        if (mat[i - 1][j] == 'Z' && i != 0) {
+                            mat[i][j] = 'Z';
+                            cont1 += 1;
+                        }
+                    }
+
+                }
+            }
+
+        }
+        boolean siono=true;
+        for (int i = 0; i < mat.length; i++) {
+            for (int j = 0; j < mat.length; j++) {
+                if (mat[i][j]=='H') {
+                    siono=true;
+                }else{
+                    siono=false;
+                }
+            }
+        }
+        if (siono) {
+            JOptionPane.showMessageDialog(null, "Los Humanos ganan! \n"+mostrarMatriz(mat));
+        }else{
+            JOptionPane.showMessageDialog(null, "Los zombies ganan! \n"+mostrarMatriz(mat));
+        }
+    }
+
+    public static String mostrarMatriz(char[][] mat) {
+        String texto = "";
+        for (int i = 0; i < mat.length; i++) {
+            for (int j = 0; j < mat[i].length; j++) {
+                texto += "[" + mat[i][j] + "]";
+            }
+            texto += "\n";
+        }
+        return texto;
     }
 }//public class
