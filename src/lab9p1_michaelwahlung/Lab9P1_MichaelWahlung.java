@@ -38,12 +38,15 @@ public class Lab9P1_MichaelWahlung {
                                 llenarsoldado(soldado);
                                 break;
                             case 2:
-                                modificar(soldado);
+                                int pos = Integer.parseInt(JOptionPane.showInputDialog(imprimir(soldado)+"\nIngrese la posicion de el elemento a modificar: ")) - 1;
+                                modificar(pos, soldado);
                                 break;
                             case 3:
-                                eliminar(soldado);
+                                pos = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la posicion de el elemento a modificar: ")) - 1;
+                                soldado.remove(pos);
                                 break;
                             case 4:
+                                JOptionPane.showMessageDialog(null, impresion(soldado));
                                 break;
                             default:
                                 JOptionPane.showMessageDialog(null, "Ingrese una opcion valida");
@@ -51,6 +54,16 @@ public class Lab9P1_MichaelWahlung {
                     }
                     break;
                 case 2:
+                    char [] zombies=new char[3];
+                    zombies[0]='H';
+                    zombies[1]='Z';
+                    zombies[2]='M';
+                    int tamano=Integer.parseInt(JOptionPane.showInputDialog("Ingrese el tamano de la matriz: "));
+                    while (tamano<3 || tamano>6){
+                        tamano=Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese un valor valido (3-6)"));
+                    }
+                    llenarmatriz(zombies,tamano);
+                    
                     break;
                 default:
                     JOptionPane.showMessageDialog(null, "Ingrese una opcion valida");
@@ -61,52 +74,84 @@ public class Lab9P1_MichaelWahlung {
     public static void llenarsoldado(ArrayList<Soldado> soldado) {
         String nombre = JOptionPane.showInputDialog("Ingrese el nombre de su guerrero: ");
         String tipo = JOptionPane.showInputDialog("Ingrese el tipo de su guerrero: ");
+        String habilidad = JOptionPane.showInputDialog("Ingrese la habilidad de su guerrero: ");
         int vida = Integer.parseInt(JOptionPane.showInputDialog("Ingrese los puntos de vida de su guerrero: "));
         while (vida < 1 || vida > 150) {
             JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
             vida = Integer.parseInt(JOptionPane.showInputDialog("Ingrese los puntos de vida de su guerrero: "));
         }
         int res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
-        while (vida < 1 || vida > 100) {
-            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
-            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
+        while (res < 1 || res > 100) {
+            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-100)");
+            res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
         }
         int mana = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el mana de su guerrero: "));
-        while (vida < 1 || vida > 100) {
-            JOptionPane.showMessageDialog(null, "ingrese un valor valido");
-            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
+        while (mana < 1 || mana > 100) {
+            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-100)");
+            mana = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el mana de su guerrero: "));
         }
-        Soldado temp = new Soldado(nombre, tipo, vida, res, mana);
+        Soldado temp = new Soldado(nombre, tipo,habilidad, vida, res, mana);
         soldado.add(temp);
     }//llenado soldado
 
-    public static void imprimirlista(ArrayList<Soldado> soldado) {
+    public static String impresion(ArrayList<Soldado> soldado) {
         String texto = "";
         for (int i = 0; i < soldado.size(); i++) {
-            texto = soldado.get(i) + "\n";
+            texto +=(i+1)+"Nombre: "+ soldado.get(i).getnombre();
+            texto +=" tipo: "+ soldado.get(i).gettipo();
+            texto +=" habilidad: "+ soldado.get(i).gethabilidad();
+            texto +=" vida: "+ soldado.get(i).getvida ();
+            texto +=" resistencia: "+ soldado.get(i).getres();
+            texto +=" mana: "+ soldado.get(i).getmana()+"\n";
         }
-        JOptionPane.showMessageDialog(null, texto);
+        return texto;
     }//imprimir lista
-    
-    public static void modificar(ArrayList<Soldado> soldado){
+
+    public static void modificar(int pos, ArrayList<Soldado> soldado) {
         String nombre = JOptionPane.showInputDialog("Ingrese el nombre de su guerrero: ");
         String tipo = JOptionPane.showInputDialog("Ingrese el tipo de su guerrero: ");
+        String habilidad = JOptionPane.showInputDialog("Ingrese la habilidad de su guerrero: ");
         int vida = Integer.parseInt(JOptionPane.showInputDialog("Ingrese los puntos de vida de su guerrero: "));
         while (vida < 1 || vida > 150) {
             JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
             vida = Integer.parseInt(JOptionPane.showInputDialog("Ingrese los puntos de vida de su guerrero: "));
         }
         int res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
-        while (vida < 1 || vida > 100) {
-            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
-            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
+        while (res < 1 || res > 100) {
+            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-100)");
+             res = Integer.parseInt(JOptionPane.showInputDialog("Ingrese la resistencia de su guerrero: "));
         }
         int mana = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el mana de su guerrero: "));
-        while (vida < 1 || vida > 100) {
-            JOptionPane.showMessageDialog(null, "ingrese un valor valido");
-            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-150)");
+        while (mana < 1 || mana > 100) {
+            JOptionPane.showMessageDialog(null, "Ingrese un valor adecuado (1-100)");
+            mana = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el mana de su guerrero: "));
         }
-        Soldado temp = new Soldado(nombre, tipo, vida, res, mana);
-        soldado.add(temp);
+        soldado.get(pos).setnombre(nombre);
+        soldado.get(pos).settipo(tipo);
+        soldado.get(pos).setvida(vida);
+        soldado.get(pos).setres(res);
+        soldado.get(pos).sethabilidad(habilidad);
+        soldado.get(pos).setmana(mana);
+        JOptionPane.showMessageDialog(null, "El soldado modifico termino en: \n"+imprimir(soldado));
+    }
+    public static String imprimir(ArrayList<Soldado> soldado){
+        String texto="";
+        for (int i = 0; i < soldado.size(); i++) {
+            texto+=(i+1)+"-"+soldado.get(i).getnombre()+"-";
+            texto+=soldado.get(i).gettipo()+"-";
+            texto+=soldado.get(i).gethabilidad()+"-\n";
+        }
+       
+        return texto;
+    }
+    
+    public static char[][] llenarmatriz(char[] zombies,int tamano){
+        char [][] mat=new char [tamano][tamano];
+        for (int i = 0; i < mat.length; i++) {
+            for (int j = 0; j < mat[i].length; j++) {
+                mat[i][j]=zombies[r.nextInt(0,2)];
+            }
+        }
+        return mat;
     }
 }//public class

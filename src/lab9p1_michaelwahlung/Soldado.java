@@ -12,6 +12,7 @@ public class Soldado {
 
     String nombre;
     String tipo;
+    String habilidad;
     int vida;
     int res;
     int mana;
@@ -20,14 +21,22 @@ public class Soldado {
 
     }
 
-    public Soldado(String nombre, String tipo, int vida, int res, int mana) {
+    public Soldado(String nombre, String tipo,String habilidad, int vida, int res, int mana) {
         this.nombre = nombre;
         this.tipo = tipo;
+        this.habilidad=habilidad;
         this.vida = vida;
         this.res = res;
         this.mana = mana;
     }
     
+    public String gethabilidad(){
+        return habilidad;
+    }
+    
+    public void sethabilidad(String habilidad){
+        this.habilidad=habilidad;
+    }
     public String getnombre(){
         return nombre;
     }
@@ -68,6 +77,6 @@ public class Soldado {
     }
     
     public String toString(){
-        return this.nombre+" "+this.tipo+" "+this.vida+" "+this.res+" "+this.mana;
+        return this.nombre+" "+this.tipo+" "+this.habilidad+" "+this.vida+" "+this.res+" "+this.mana;
     }
 }//public class
