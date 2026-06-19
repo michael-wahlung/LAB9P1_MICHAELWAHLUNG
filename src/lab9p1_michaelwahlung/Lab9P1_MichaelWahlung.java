@@ -152,7 +152,7 @@ public class Lab9P1_MichaelWahlung {
         char[][] mat = new char[tamano][tamano];
         for (int i = 0; i < mat.length; i++) {
             for (int j = 0; j < mat[i].length; j++) {
-                mat[i][j] = zombies[r.nextInt(0, 2)];
+                mat[i][j] = zombies[r.nextInt(0, 3)];
             }
         }
         return mat;
@@ -160,9 +160,8 @@ public class Lab9P1_MichaelWahlung {
 
     public static void apocalipsis(char[][] mat) {
         int cont1 = 0;
-        int cont2 = 0;
-        while (cont1 != cont2) {
-            cont1 = cont2;
+        while (cont1 != 0) {
+            cont1 = 0;
             for (int i = 0; i < mat.length; i++) {
                 for (int j = 0; j < mat[i].length; j++) {
                     if (mat[i][j] == 'H') {
